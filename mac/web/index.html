@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RingMe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>RingMe</h1>
+      <p class="sub" id="summary">Looking for phones…</p>
+    </div>
+    <button class="ghost" id="open-add">+ Add phone</button>
+  </header>
+
+  <main id="list" aria-live="polite"></main>
+
+  <template id="empty-tpl">
+    <section class="empty">
+      <div class="empty-icon">📡</div>
+      <h2>No phones yet</h2>
+      <p>Open <b>RingMe</b> on a phone connected to this Wi-Fi and it will appear here automatically.</p>
+      <p class="hint">Not showing up? Add it by the IP address shown in the app.</p>
+    </section>
+  </template>
+
+  <template id="card-tpl">
+    <article class="card">
+      <div class="info">
+        <span class="status" title="Checking…"></span>
+        <div>
+          <h2 class="name"></h2>
+          <p class="meta"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="ring"><span class="label">Ring</span><span class="count"></span></button>
+        <button class="icon remove" title="Remove phone" aria-label="Remove phone">✕</button>
+      </div>
+      <div class="progress"><span></span></div>
+    </article>
+  </template>
+
+  <dialog id="add-dialog">
+    <form method="dialog" id="add-form">
+      <h2>Add a phone</h2>
+      <label>IP address <input name="host" placeholder="192.168.1.42" required autocomplete="off"></label>
+      <label>Name <span class="opt">(optional)</span> <input name="name" placeholder="Kitchen phone" autocomplete="off"></label>
+      <p class="error" id="add-error"></p>
+      <div class="row">
+        <button type="button" class="ghost" id="cancel-add">Cancel</button>
+        <button type="submit" class="primary">Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

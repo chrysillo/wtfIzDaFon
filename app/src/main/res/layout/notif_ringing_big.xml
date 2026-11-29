@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Expanded ringing notification: one large stop button -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="RingMe is ringing"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+
+    <ImageView
+        android:id="@+id/stop"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="Stop ringing"
+        android:src="@drawable/stop_circle" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Tap to stop"
+        android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+</LinearLayout>

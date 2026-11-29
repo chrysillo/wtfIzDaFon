@@ -32,7 +32,7 @@ jobs:
       - name: Build
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease -PversionName=${{ steps.ver.outputs.name }} -PversionCode=${{ github.run_number }}
+          ./gradlew assembleRelease -PversionName=${{ steps.ver.outputs.name }} -PversionCode=$((1000 + ${{ github.run_number }}))
           cp app/build/outputs/apk/release/app-release.apk RingMe-${{ steps.ver.outputs.name }}.apk
 
       - uses: actions/upload-artifact@v4
